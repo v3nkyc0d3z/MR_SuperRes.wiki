@@ -8,3 +8,10 @@ The primary task of this project is to build the data loader class. We have chos
 The images at the top represents the slices in all three directions of the original image and the images at the bottom represents the same perspectives of the reduced images. The images were downsampled by a factor of 2. The DataLoader class takes in the data from the dataset and batches them. These batches are then fed into the training loop.
 
 ## 3D UNet
+
+Now that the DataLoader class is handled with, The next task is to build the network. The network which we were asked to build is U-Net architecture. It is a type of Encoder-Decoder Network. The code to build the U-Net architecture can be found in this [file](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/UNetModel.py). There are 5 levels of encoding and subsequently 5 levels of decoding in this architecture we have built. Each encoder level has a 2 layer 3x3 Convolution 3D layers followed by a downsampling layer(MaxPool3D). After 5 levels of encoding we have a latent space representation. From this latent space representation, we build a decoder network that tries to rebuild the image. Each Decoder layer has ConvTranspose3D. The output from the Conv Transpose layers are concatenated and then fed into another conv3D layer to up sample the image. The final result is the image of size identical to the input.
+
+## Loss Function and Training
+
+After building the Base U-Net architecture we have built a training loop. We trained the model using and Adam Optimizer and Mean Squared Error Loss function. The model takes the reduced image as input and then the output from the network is compared with the original image to determine the loss. Based on the loss the model parameters are adjusted. We ran the first training loop for 50 epochs and the following are the results.
+
