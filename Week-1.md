@@ -15,3 +15,14 @@ Now that the DataLoader class is handled with, The next task is to build the net
 
 After building the Base U-Net architecture we have built a training loop. We trained the model using and Adam Optimizer and Mean Squared Error Loss function. The model takes the reduced image as input and then the output from the network is compared with the original image to determine the loss. Based on the loss the model parameters are adjusted. We ran the first training loop for 50 epochs and the following are the results.
 
+![Adam optimizer 50 epochs](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/50epochs.PNG)
+
+The Image above is an example from the Validation set which has not been seen by the model during training. We observed that the quality of the image improves as the number of epochs increases. So we decided to go with the same hyperparameters but with more epochs. The following are the results for 100 epochs with same hyperparameters
+
+![Adam optimizer 100 epochs](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/epoch%20100.PNG)
+
+These are the results we have achieved so far. 
+
+### Work to be done
+
+The training time for an epoch is huge although we were training the model in the GPU. It took 12 minutes/epoch for the model to train. We also got Memory Overflow error when we went on with a batch size of more than 4. we are right now thinking of chunking the images into parts thus reducing the size of the network. This helps us to have even more filters and we could expect better results.
