@@ -7,3 +7,5 @@ The following are the tasks that were given to us
 * use tensorboard (or visdom) to visualize the training/validation session
 
 Fine the weekly progress in these following links.
+
+[Week 1](https://github.com/v3nkyc0d3z/MR_SuperRes/wiki/Week-1)
