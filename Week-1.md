@@ -25,4 +25,8 @@ These are the results we have achieved so far.
 
 ### Work to be done
 
-The training time for an epoch is huge although we were training the model in the GPU. It took 12 minutes/epoch for the model to train. We also got Memory Overflow error when we went on with a batch size of more than 4. we are right now thinking of chunking the images into parts thus reducing the size of the network. This helps us to have even more filters and we could expect better results.
+* The training time for an epoch is huge although we were training the model in the GPU. It took 12 minutes/epoch for the model to train. We also got Memory Overflow error when we went on with a batch size of more than 4. we are right now thinking of chunking the images into parts thus reducing the size of the network. This helps us to have even more filters and we could expect better results.
+
+* The base model which we built does not have any regularization involved, We are planning to implement dropout layers and image augmentation in the coming weeks.
+
+* Repeat the process with different hyperparameters, optimizers, and loss functions.
