@@ -20,14 +20,30 @@ We used 90% of the data as the training set and 10% of the data as the validatio
 ### Initialization
 Initially for computational efficiency, we had reduced the matrix size to 128x128x128, and we used the same uniform initialization for higher matrices as well. 
 
+These were the initial results we achieved:
 ![initial results](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/epoch%20100.png)
-These were the initial results we achieved.
+
 
 In the later stages, we decided to go with Glorot-Xavier Unifrom initialization, and we found that the model gave a better result.  
 ![Glorot Xavier](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Glorot%20Xavier.png)
 And we continued the training process with the same.
 
 ### Loss function
-For the first model, 
+For the first model, we used MSE (Mean Square Error) loss function and trained the model for 20 epochs. 
+These were the results we achieved:
+![MSE 20 epochs](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/MSE%20Loss%2020%20Epoch.png)
 
+We also tried to experiment with L1 (Mean Absolute Error) loss function and trained the model for 10 epochs.
+These were the results we achieved:
+![MAE 10 epochs](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/MAE%2010%20Epochs.png)
+
+## Evaluation
+we had different options for evaluation like PSNR (Peak Signal Noise-Ratio) or SSIN (Structural Similarity Index). We chose to go with SSIN, as it looks at artifacts and compares the similarities between the images, unlike PSNR which looks at error in each pixel.
+The rane of SSIN lies between [-1,1]; where
+1 indicates the images are exactly similar
+0 indicates there is no similarity between images
+-1 indicates the luminance inverse images.
+
+Our model could achieve average SSIN value of 0.7765
+ 
 
