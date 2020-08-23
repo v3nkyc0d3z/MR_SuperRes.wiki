@@ -47,6 +47,6 @@ The range of SSIN lies between [-1,1]; where
 
 -1 indicates the luminance inverse images
 
-Our model could achieve average SSIN value of 0.7765
+Our model could achieve an average SSIN value of 0.7765
  
 
