@@ -23,7 +23,7 @@ Initially for computational efficiency, we had reduced the matrix size to 128x12
 These were the initial results we achieved:
 ![initial results](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/epoch%20100.png)
 
-After the first week's feedback, we changed the network input to original size (256x256x160) and proceeded with training. We could observe regular black patches from the logits, which can be observed in the following figure.  We suspected that this was due to a problem in the initialization step. 
+After the first week's feedback, we changed the network input to original size (256x256x160) and proceeded with training. We could observe regular black patches from the logits, which can be observed in the following figure.  We suspected that this was due to a problem in the weight initialization step. 
 ![input/output](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Input1.jpeg)
 
 
