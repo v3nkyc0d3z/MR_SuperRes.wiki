@@ -1,8 +1,8 @@
 # Super-Resolution of MRI
 ## Background
-We have used IXI- T1 data set for the training and evaluation of our model. This data set has 548 brain scan images, each of the size 256x256xX(slices) [slices vary between 130-160]. We wrote a custom data set class and we utilized the inbuilt data loader class from PyTorch. All the preprocessing steps are done in data set class itself and data loader class is used for batching and feeding the data to the network.
+We have used IXI T1 data set for the training and evaluation of our model. This data set has 548 brain scan images, each of the size 256x256xX(slices) [slices vary between 130-160]. We wrote a custom data set class and we utilized the inbuilt data loader class from PyTorch. All the preprocessing steps are done in data set class itself and the data loader class is used for batching and feeding the data to the network.
 ## Preprocessing
-The task is to implement Super-Resolution network and for this, we have used the synthetic data, which were produced by reducing the resolution of original images. The images were synthesized by a scale down factor of 4, and by the nearest interpolation method to compensate for the matrix size. All images are padded to have a constant slice number of 160.
+The task is to implement the Super-Resolution network and for this, we have used the synthetic data, which were produced by reducing the resolution of original images. The images were synthesized by a scale down factor of 4, and by the nearest interpolation method to compensate for the matrix size. All images are padded to have a constant slice number of 160.
 
 Figure: Ground Truth Image
 ![Ground Truth Image](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/1.png)
@@ -39,13 +39,13 @@ These were the results we achieved:
 
 ## Evaluation
 We had different options for evaluation like PSNR (Peak Signal Noise-Ratio) or SSIN (Structural Similarity Index). We chose to go with SSIN, as it looks at artifacts and compares the similarities between the images, unlike PSNR which looks at error in each pixel.
-The rane of SSIN lies between [-1,1]; where
+The range of SSIN lies between [-1,1]; where
 
 1 indicates the images are exactly similar
 
 0 indicates there is no similarity between images
 
--1 indicates the luminance inverse images.
+-1 indicates the luminance inverse images
 
 Our model could achieve average SSIN value of 0.7765
  
