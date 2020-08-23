@@ -38,10 +38,13 @@ These were the results we achieved:
 ![MAE 10 epochs](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/MAE%2010%20Epochs.png)
 
 ## Evaluation
-we had different options for evaluation like PSNR (Peak Signal Noise-Ratio) or SSIN (Structural Similarity Index). We chose to go with SSIN, as it looks at artifacts and compares the similarities between the images, unlike PSNR which looks at error in each pixel.
+We had different options for evaluation like PSNR (Peak Signal Noise-Ratio) or SSIN (Structural Similarity Index). We chose to go with SSIN, as it looks at artifacts and compares the similarities between the images, unlike PSNR which looks at error in each pixel.
 The rane of SSIN lies between [-1,1]; where
+
 1 indicates the images are exactly similar
+
 0 indicates there is no similarity between images
+
 -1 indicates the luminance inverse images.
 
 Our model could achieve average SSIN value of 0.7765
