@@ -23,6 +23,9 @@ Initially for computational efficiency, we had reduced the matrix size to 128x12
 These were the initial results we achieved:
 ![initial results](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/epoch%20100.png)
 
+After the first week's feedback, we changed the network input to original size (256x256x160) and proceeded with training. We could observe regular black patches from the logits, which can be observed in the following figure.  We suspected that this was due to a problem in the initialization step. 
+![input/output](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Input1.jpeg)
+
 
 In the later stages, we decided to go with Glorot-Xavier Unifrom initialization, and we found that the model gave a better result.  
 ![Glorot Xavier](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Glorot%20Xavier.png)
@@ -47,6 +50,6 @@ The range of SSIN lies between [-1,1]; where
 
 -1 indicates the luminance inverse images
 
-Our model could achieve an average SSIN value of 0.7765
+Our model could achieve an average SSIN value of 0.7765 on the validation set.
  
 
