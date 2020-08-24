@@ -38,7 +38,8 @@ These were the results we achieved:
 
 We also tried to experiment with L1 (Mean Absolute Error) loss function and trained the model for 10 epochs.
 These were the results we achieved:
-![MAE 10 epochs](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/MAE%2010%20Epochs.png)
+
+![MAE 20 epochs](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/MAE%2020%20Epochs.png)
 
 ## Evaluation
 We had different options for evaluation like PSNR (Peak Signal Noise-Ratio) or SSIN (Structural Similarity Index). We chose to go with SSIN, as it looks at artifacts and compares the similarities between the images, unlike PSNR which looks at error in each pixel.
