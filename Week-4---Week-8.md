@@ -59,3 +59,36 @@ This method can be found in the [utils.py](https://github.com/v3nkyc0d3z/MR_Supe
 * FFTi is performed on the truncated image and thus a lossy compressed image is generated. The following image is a result obtained by lossy compression
 
 ![Compressed Image](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/FFT/compressed.png)
+
+### Change in the pipeline
+
+The generation of LR image by the above-mentioned method is time-consuming and it largely impacted the time taken for each iteration during the training. So we decided to change the implementation pipeline. Now the LR images are not generated on the fly. we generated the LR image, divided the ground truths and LR images then patched them to equal size(64x64x64) and saved them into separate directories. The data is fetched from these directories during the training process.
+
+### Patches
+
+As mentioned in the previous section we wrote a function that chunks the huge image into equal matrices of size 64x64x64. The model is trained over these chunks. This solves the memory overflow issue that we faced while trying to fit the entire image into the GPU. It also allows us to have more filters on the encoder and decoder section. As well as increase the batch size of the inputs for the images. The codes for this chunking and merging the images can also be found in [utils.py](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/utils.py) file.
+
+
+### Train, Validation and Test set
+
+Before this implementation, The BrainDataset class provided only Training and test datasets. It was explicitly mentioned in the previous meeting that we should also have a Validation dataset Since it is a standard procedure for all deep learning tasks to use this validation dataset to perform hyperparameter tuning. We have made those changes in the BrainDataset class and now the class can return 3 types of datasets of request.
+
+## Training
+
+With all these implemented changes we trained a model to see how these changes reflected, especially the chunking and merging of the patches of the images. We trained the model by minimizing the MSE loss using Adam optimizer at a learning rate of 10^-4. We ran the training for 10 epochs and an input Batch size 20.The results obtained can be seen below. The following image is a part of the test set which the model has not seen before.
+
+#### Ground Truth
+
+![Ground Truth](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Training%20phase%202/Ground%20Truth.png) 
+
+#### Compressed Image(Low Resolution)
+
+![Compressed Image](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Training%20phase%202/Compressed.png)
+
+#### Generated Output
+
+![Model Output](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Training%20phase%202/Generated.png)
+
+## Issues
+
+
