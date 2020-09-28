@@ -89,6 +89,9 @@ With all these implemented changes we trained a model to see how these changes r
 
 ![Model Output](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Training%20phase%202/Generated.png)
 
-## Issues
+## Issues & Next steps
 
-
+* Figure out how to generate the LR images as mentioned in the above-mentioned pieces of literature.
+* From the above image, it is evident that since patching and merging are involved, we got this box kind of artifacts in the generated image. we should find a workaround to handle this artifact.
+* We only ran this training for 10 epochs. We should run the training for even more epochs and observe the result and also tweak the hyperparameters.
+* We trained this model by minimizing the MSE Loss function. We still have to implement the SSIM Loss function and train the model by maximizing the SSIM Metrics.
