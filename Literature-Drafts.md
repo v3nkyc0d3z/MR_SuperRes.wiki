@@ -1,0 +1,15 @@
+# Literature Drafts
+
+This page has the observations from all the literature that we went through, we will update this page throughout the project.
+
+### [Brain MRI Super Resolution Using 3D Deep Densely Connected Neural Networks](https://arxiv.org/abs/1801.02728)
+
+* The paper deals with the Super Resolution on MR Images which is similar to the task in out hand. The work achieves super-resolution on the Low Resolution Image(LR) using 3D Deep Convolution Neural Network, specifically using a DenseNet like architecture. 
+* DenseNet architecture is a popular State of the Art image classification architecture that was presented in 2016. It has different levels of Dense blocks with bottleneck layers in between each dense blocks. The significance of this architecture is that each of the dense blocks has a residual connection between each of the previous dense blocks. The author modified this architecture for 3D inputs.
+* The author also justifies the fact that performing 3D super resolution is better than a Single Image Super Resolution(SISR) on each of the slices, since a 2D image does not capture the structural informations of blood vessels.
+
+#### LR image generation
+In this work, the low-resolution images were created by truncating k-space instead of downsampling in the image domain, which more realistically represents the acquisition of low-resolution MRI scans.
+
+#### Training
+The images are sent into the model as patches of size 64x64x64. During the testing, the patches generated from the LR inputs are merged and the output SR image is generated. The training is done by optimizing the MSE Loss using an Adam optimizer with a learning rate of 10<sup>-5</sup>. SSIM and PSNR is used as evaluation metrics.
