@@ -13,3 +13,5 @@ In this work, the low-resolution images were created by truncating k-space inste
 
 #### Training
 The images are sent into the model as patches of size 64x64x64. During the testing, the patches generated from the LR inputs are merged and the output SR image is generated. The training is done by optimizing the MSE Loss using an Adam optimizer with a learning rate of 10<sup>-5</sup>. SSIM and PSNR is used as evaluation metrics.
+
+### [Deep Back-Projection Networks for Single Image Super-resolution](https://arxiv.org/pdf/1904.05677v2.pdf)
