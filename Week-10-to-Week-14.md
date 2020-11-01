@@ -2,7 +2,7 @@
 
 ## Migrating of Architecture:
 
-* <p style="text-align: justify">We figured out that U-net has certain restrictions and not suitable for Super-resolution. Since there is downsampling occurring in the encoding phase of the U-net architecture, a lot of details are lost in the encoding phase of the architecture. Hence, we have decided to experiment with a different architecture. We have built a DenseNet flavored architecture for the super-resolution task.</p>
+* We figured out that U-net has certain restrictions and not suitable for Super-resolution. Since there is downsampling occurring in the encoding phase of the U-net architecture, a lot of details are lost in the encoding phase of the architecture. Hence, we have decided to experiment with a different architecture. We have built a DenseNet flavored architecture for the super-resolution task.
 
 ![DenseNet Architecture](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Blog%20images/DenseNet%20Architecture.PNG)
 
