@@ -8,6 +8,8 @@
 
 ## Experimenting on DenseNet Architecture
 
+### Overview
+
 DenseNet has three sections:
  
 1. Dense layers
@@ -24,9 +26,9 @@ DenseNet has three sections:
 
 ### Experiments:
 
-The model with the above configuration is trained on the IXI-T1 dataset. The pre-processing of the training is done using the TorchiIO library's compose object. Rescaling the intensities between 0 and 1 is the only normalization step done beforehand. The images are not downsampled on the fly. All the compressed images are generated beforehand. A pair of Compressed images(3x3x1.2 mm3) and the ground truths (0.93x0.93x1.2 mm3) are compiled together as a subject-object of TorchIO library and a subject dataset object is instantiated with a list of all the subjects. The images are sent as patched of size 32x32x32 and 40 patches are randomly chosen from a single image. For inference, the images are broken down into patches of size 64x64x64 with an overlap of 4 along with all directions. The patches are aggregated with average overlap mode.
+* The model with the above configuration is trained on the IXI-T1 dataset. The pre-processing of the training is done using the TorchiIO library's compose object. Rescaling the intensities between 0 and 1 is the only normalization step done beforehand. The images are not downsampled on the fly. All the compressed images are generated beforehand. A pair of Compressed images(3x3x1.2 mm3) and the ground truths (0.93x0.93x1.2 mm3) are compiled together as a subject-object of TorchIO library and a subject dataset object is instantiated with a list of all the subjects. The images are sent as patched of size 32x32x32 and 40 patches are randomly chosen from a single image. For inference, the images are broken down into patches of size 64x64x64 with an overlap of 4 along with all directions. The patches are aggregated with average overlap mode.
 
-There were 581 scans and 494 were used for training, 58 scans were used for testing, and 29 for validation. Adam optimizer with a learning rate of 0.001 is used. 3D SSIM loss function with a window size of 11x11x11 is used as a loss function. The model is trained to maximize the SSIM loss function. The training took 6 hours for an epoch. We were able to achieve 0.9209 SSIM on the validation set on 11 epochs. The model is currently being trained and the test results will be updated here once this is done. The results which we have got so far can be seen below.
+* There were 581 scans and 494 were used for training, 58 scans were used for testing, and 29 for validation. Adam optimizer with a learning rate of 0.001 is used. 3D SSIM loss function with a window size of 11x11x11 is used as a loss function. The model is trained to maximize the SSIM loss function. The training took 6 hours for an epoch. We were able to achieve 0.9209 SSIM on the validation set on 11 epochs. The model is currently being trained and the test results will be updated here once this is done. The results which we have got so far can be seen below.
 
 ![results](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Blog%20images/DenseNet%20epoch%2011.png)
 
