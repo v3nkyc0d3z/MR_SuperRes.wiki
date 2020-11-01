@@ -4,9 +4,9 @@
 
 ![DenseNet Architecture](https://github.com/v3nkyc0d3z/MR_SuperRes/blob/master/Images/Blog%20images/DenseNet%20Architecture.PNG)
 
-## Experimenting on DenseNet Architecture
+## Experimenting on DenseNet Architecture:
 
-### Overview
+### Overview:
 
 DenseNet has three sections:
  
@@ -18,9 +18,7 @@ DenseNet has three sections:
 
 * Each layer in a Dense block is a combination of Batch Normalization, Relu, and Convolution, For a super-resolution task the shape of the feature maps has to be maintained to avoid loss of information so each convolution will have a 'same' padding configuration. There are residual connections between all the preceding layers with bottlenecks(1x1 Convolution) before each of them. A series of Dense Layers are compiled into a single Dense Block and the output of the dense block is sent into a transition layer with a compression factor of 0.5.
 
-* We trained a DenseNet flavoured architecture with 3 dense blocks and each blocks having 6 layers in them. The growth rate is set to 6 with an initial feature map size of 4. The output feature maps from the dense block are then consolidated together with a 1x1 convolution and this gives the output of the model.
-
-
+* We trained a DenseNet flavored architecture with 3 dense blocks and each blocks having 6 layers in them. The growth rate is set to 6 with an initial feature map size of 4. The output feature maps from the dense block are then consolidated together with a 1x1 convolution and this gives the output of the model.
 
 ### Experiments:
 
