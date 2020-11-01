@@ -1,4 +1,4 @@
-<p style="text-align: justify">
+<p style="text-align: center">
 
 ## Migrating of Architecture:
 
