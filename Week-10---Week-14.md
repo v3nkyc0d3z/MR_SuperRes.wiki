@@ -1,5 +1,3 @@
-# Week 10 to Week 14
-
 ## Migrating of Architecture:
 
 * We figured out that U-net has certain restrictions and not suitable for Super-resolution. Since there is downsampling occurring in the encoding phase of the U-net architecture, a lot of details are lost in the encoding phase of the architecture. Hence, we have decided to experiment with a different architecture. We have built a DenseNet flavored architecture for the super-resolution task.
