@@ -1,4 +1,4 @@
-<div style="text-align: justify">
+<p style="text-align: justify">
 
 ## Migrating of Architecture:
 
@@ -38,4 +38,4 @@ DenseNet has three sections:
 * Try to use a greater receptive field(kernel) as mentioned [here](https://biomedical-engineering-online.biomedcentral.com/articles/10.1186/s12938-018-0546-9).
 * Go for GAN based training.
 
-</div>
+</p>
