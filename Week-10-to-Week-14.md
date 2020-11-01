@@ -1,3 +1,5 @@
+<div style="text-align: justify">
+
 ## Migrating of Architecture:
 
 * We figured out that U-net has certain restrictions and not suitable for Super-resolution. Since there is downsampling occurring in the encoding phase of the U-net architecture, a lot of details are lost in the encoding phase of the architecture. Hence, we have decided to experiment with a different architecture. We have built a DenseNet flavored architecture for the super-resolution task.
@@ -35,3 +37,5 @@ DenseNet has three sections:
 * Think of a data augmentation process (could downsampling factor be considered for augmentation?).
 * Try to use a greater receptive field(kernel) as mentioned [here](https://biomedical-engineering-online.biomedcentral.com/articles/10.1186/s12938-018-0546-9).
 * Go for GAN based training.
+
+</div>
